@@ -197,11 +197,16 @@ SELECT * FROM employee ORDER BY emp_id;
 
 ```sql
 SELECT store_id,
-       COUNT(CASE WHEN activebool THEN 1 END)     AS active_customers,
-       COUNT(CASE WHEN NOT activebool THEN 1 END) AS inactive_customers
+       COUNT(CASE WHEN active = 1 THEN 1 END) AS active_customers,
+       COUNT(CASE WHEN active = 0 THEN 1 END) AS inactive_customers
 FROM customer
-GROUP BY store_id;
+GROUP BY store_id
+ORDER BY store_id;
 ```
+
+> [!NOTE] 확인 기준
+>
+> 결과는 매장마다 한 행, 두 개의 열입니다. 두 열을 더하면 매장 1은 326명, 매장 2는 273명이고, 두 매장의 `inactive_customers` 합은 15명입니다. 교안의 `activebool` 열은 dvdrental에서 모든 행이 `true`라 비활성 고객을 구분하지 못하므로 정수 열 `active`를 씁니다. `SELECT activebool, active, count(*) FROM customer GROUP BY 1, 2;`로 직접 확인해 봅니다.
 
 9. PostgreSQL은 같은 일을 `FILTER` 절로 더 짧게 쓸 수 있습니다. 매장별로 이름 첫 글자가 A~M인 고객과 N~Z인 고객 수를 나눕니다.
 
@@ -212,13 +217,6 @@ SELECT store_id,
 FROM customer
 GROUP BY store_id;
 ```
-
-> [!OUTPUT]
-> ```
-> store_id | active_customers | inactive_customers
-> 1        | 318              | 8
-> 2        | 273              | 7
-> ```
 
 ✅ **태스크 완료**: CASE와 FILTER로 행을 열로 돌렸습니다.
 
