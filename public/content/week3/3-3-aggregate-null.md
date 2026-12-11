@@ -160,7 +160,7 @@ GROUP BY customer_id
 HAVING SUM(amount) >= 100
 ORDER BY total_spent DESC;
 
--- 2007년 3월 결제만 대상으로(WHERE), 30건 이상 결제한 고객(HAVING)
+-- 2007년 3월 결제만 대상으로(WHERE), 그달 10건 이상 결제한 고객(HAVING)
 SELECT customer_id, COUNT(*) AS cnt
 FROM payment
 WHERE payment_date >= '2007-03-01' AND payment_date < '2007-04-01'
