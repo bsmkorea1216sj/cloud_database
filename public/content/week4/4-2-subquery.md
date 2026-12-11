@@ -100,15 +100,9 @@ FROM customer c
 WHERE customer_id <= 5;
 ```
 
-> [!OUTPUT]
-> ```
-> customer_id | first_name | last_name | total_payment
-> 1           | Mary       | Smith     | 114.70
-> 2           | Patricia   | Johnson   | 123.74
-> 3           | Linda      | Williams  | 130.76
-> 4           | Barbara    | Jones     | 81.78
-> 5           | Elizabeth  | Brown     | 134.65
-> ```
+> [!NOTE] 확인 기준
+>
+> 고객 5명의 이름과 총 결제액이 나오고, 1번 고객(Mary Smith)의 `total_payment`가 `SELECT SUM(amount) FROM payment WHERE customer_id = 1;`의 결과와 같으면 됩니다.
 
 5. 카테고리별 영화 수와 영화별 대여 건수를 구합니다.
 
